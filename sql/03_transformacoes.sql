@@ -85,4 +85,3 @@ SELECT *
 FROM public.fornecedor
 ORDER BY id_fornecedor DESC
 LIMIT 1;
-
