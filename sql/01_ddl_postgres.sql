@@ -64,4 +64,4 @@ CREATE TABLE public.entradas_mercadoria (
  CONSTRAINT fk_entrada_produto FOREIGN KEY (filial_id, produto_id)
   REFERENCES public.produtos_filial (filial_id, produto_id),
  CONSTRAINT fk_entrada_compra FOREIGN KEY (ordem_compra, produto_id, item, filial_id)
-  REFERENCES public.pedido_compra (ordem_compra, produto_id, item, filial_id));
+  REFERENCES public.pedido_compra (ordem_compra, produto_id, item, filial_id)); 
