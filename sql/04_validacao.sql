@@ -1,5 +1,4 @@
 -- 04_validacao
--- Nome:
 -- Consultas de apoio à reunião de validação dos dados de FEVEREIRO/2025.
 -- Escritas para PostgreSQL, sobre as tabelas do DDL corrigido
 -- (sql/01_ddl_postgres.sql): produtos_filial(produto_id, descricao, idfornecedor),
