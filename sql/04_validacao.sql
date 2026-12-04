@@ -21,9 +21,7 @@
 -- é texto ('F1', 'F2', ...): o vínculo é feito com 'F' || fornecedor_id.
 
 
--- =====================================================================
 -- BLOCO A. COMPLETUDE E TOTAIS DE CONTROLE
--- =====================================================================
 
 -- A1. Linhas por tabela: comparar com a planilha do cliente
 --     (esperado: venda 33, pedido_compra 29, entradas_mercadoria 20,
@@ -79,9 +77,7 @@ GROUP BY v.produto_id
 ORDER BY LENGTH(v.produto_id), v.produto_id;
 
 
--- =====================================================================
 -- BLOCO B. VENDAS: INTEGRIDADE E CONSISTÊNCIA
--- =====================================================================
 
 -- B1. Vendas de produto/filial sem cadastro em produtos_filial.
 SELECT v.venda_id, v.data_emissao, v.filial_id, v.produto_id,
@@ -129,9 +125,7 @@ FROM venda
 GROUP BY horariomov;
 
 
--- =====================================================================
 -- BLOCO C. COMPRAS: PEDIDOS E ENTRADAS
--- =====================================================================
 
 -- C1. Pedidos sem vínculo com entrada (ordem_compra = 0).
 SELECT p.pedido_id, p.data_pedido, p.produto_id, p.qtde_pedida,
@@ -199,10 +193,7 @@ GROUP BY produto_id, filial_id
 HAVING COUNT(*) > 1
 ORDER BY LENGTH(produto_id), produto_id;
 
-
--- =====================================================================
 -- BLOCO D. CADASTROS: PRODUTOS E FORNECEDORES
--- =====================================================================
 
 -- D1. Preço de venda menor que preço de compra (margem negativa).
 SELECT produto_id, descricao, preco_compra, preco_venda,
@@ -244,9 +235,8 @@ GROUP BY v.produto_id, p.estoque
 HAVING SUM(v.qtde_vendida) > p.estoque;
 
 
--- =====================================================================
 -- BLOCO E. VERIFICAÇÕES QUE DEVEM RETORNAR 0 (o que está correto)
--- =====================================================================
+
 SELECT 'Notas fiscais (nro_nfe) repetidas' AS verificacao, COUNT(*) AS problemas
 FROM (SELECT nro_nfe FROM entradas_mercadoria GROUP BY nro_nfe HAVING COUNT(*) > 1) t
 UNION ALL
@@ -289,10 +279,9 @@ SELECT 'Pedidos com produto fora do cadastro de produtos',
                           WHERE f.produto_id = p.produto_id AND f.filial_id = p.filial_id);
 
 
--- =====================================================================
 -- BLOCO F. PAINEL RESUMO (rodar primeiro na reunião)
 -- Colunas: total na base e quantos desses são de fevereiro/2025.
--- =====================================================================
+
 SELECT 'B1' AS codigo, 'Vendas de produto/filial sem cadastro' AS verificacao,
        COUNT(*) AS total_na_base,
        COALESCE(SUM(CASE WHEN v.data_emissao >= DATE '2025-02-01' AND v.data_emissao < DATE '2025-03-01' THEN 1 ELSE 0 END), 0) AS em_fevereiro
